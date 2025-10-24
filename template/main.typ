@@ -24,3 +24,13 @@
 )
 
 = Act I
+== Scene 1
+
+Hello gobbeldygook
+
+#pagebreak()
+
+NYAAA
+
+== Scene 2
+

@@ -1,3 +1,5 @@
+#import "@preview/hydra:0.6.2": hydra
+
 #let playwright(
   title: "A Play by You",
   descriptor: "A Play in Two Acts",
@@ -9,11 +11,20 @@
 ) = {
   set page(
     paper: paper-size,
-    margin: (
-      top: 1in,
-      bottom: 1in,
-      outside: 1in,
-      inside: 1.5in
+    margin: 1in,
+    numbering: "1",
+    number-align: top + right,
+    header: context align(
+      right, 
+      hydra(
+        2, 
+        skip-starting: false,
+        use-last: true,
+        display: (_, it) => {
+          numbering(it.numbering, ..counter(heading).at(it.location()))
+          str(counter(page).get().first())
+        }
+      )
     )
   )
 
@@ -31,7 +42,7 @@
     size: 12pt
   )
 
-  page[
+  page(numbering: none, header: none)[
     #align(center)[
       #context {
         v(1in)
@@ -65,5 +76,35 @@
     }
   ]
 
+  counter(page).update(1)
+
+  set heading(numbering: "I - 1 - ")
+
+  show heading: set text(font: fonts, size: 12pt, weight: "regular")
+  show heading: set align(center)
+  
+  show heading.where(level: 1): set heading(supplement: [Act])
+  show heading.where(level: 1): it => {
+    pagebreak(weak: true)
+    underline(it.body)
+  }
+
+  show heading.where(level: 2): set heading(supplement: [Scene])
+  show heading.where(level: 2): it => {
+    let last-act = query(heading.where(level: 1).before(here())).last().location()
+    let h2s = query(heading.where(level: 2).before(here(), inclusive: false).after(last-act))
+    if h2s != () {
+      pagebreak(weak: true)
+    }
+
+    underline(it.body)
+  }
+
   body
+}
+
+#let last-speaker = state("last-speaker", none)
+
+#let dialogue(speaker: none, parenthetical: none) = {
+
 }
