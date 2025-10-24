@@ -1,0 +1,9 @@
+[package]
+name = "playwright"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Aarav Navani <@rikashore>"]
+license = "MIT-0"
+description = "A theme to format stageplays in the general format"
+disciplines = ["theater", "literature"]
+keywords = ["play", "theatre", "theater", "playwright", "script"]
