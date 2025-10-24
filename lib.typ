@@ -104,7 +104,36 @@
 }
 
 #let last-speaker = state("last-speaker", none)
+#let in-dialogue = state("in-dialogue", false)
 
-#let dialogue(speaker: none, parenthetical: none) = {
+#let dialogue-parenthetical(body) = align(center, block(spacing: 0.65em)[(#body)])
 
+
+#let dialogue(speaker, parenthetical: none, body) = context {
+  in-dialogue.update(true)
+
+  align(center)[
+    #upper(speaker)
+    #if last-speaker.get() == speaker [ (CONT.) ]
+    #if parenthetical != none [
+      #if parenthetical.contains(regex("\s+")) [\ ]
+      (#parenthetical)
+    ]
+  ]
+  block(above: 0.65em, body)
+
+  in-dialogue.update(false)
+  last-speaker.update(speaker)
+}
+
+#let action(body) = context {
+  if in-dialogue.get() {
+    align(center, block(spacing: 0.65em)[(#body)])
+  } else {
+    align(right, block(width: 50%)[
+      #set align(left)
+
+      #body
+    ])
+  }
 }
