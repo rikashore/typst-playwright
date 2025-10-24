@@ -6,4 +6,10 @@ authors = ["Aarav Navani <@rikashore>"]
 license = "MIT-0"
 description = "A theme to format stageplays in the general format"
 disciplines = ["theater", "literature"]
+categories = ["layout"]
 keywords = ["play", "theatre", "theater", "playwright", "script"]
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"
